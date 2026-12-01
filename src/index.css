@@ -1,0 +1,105 @@
+@import "tailwindcss";
+
+:root {
+  --bg-primary: #F8F0E5;
+  --bg-secondary: #FFF8F0;
+  --accent-primary: #B64C55;
+  --accent-deep: #8C2637;
+  --accent-maroon: #651C2B;
+  --accent-rose: #C97B7E;
+  --accent-gold: #B58A45;
+  --text-primary: #4A302C;
+
+  --font-kn-heading: 'Noto Serif Kannada', 'Noto Sans Kannada', serif;
+  --font-kn-body: 'Noto Sans Kannada', 'Noto Serif Kannada', sans-serif;
+  --font-en-heading: 'Cormorant Garamond', 'Playfair Display', Georgia, serif;
+  --font-en-body: 'Lora', Georgia, serif;
+}
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+    background-color: var(--bg-primary);
+    color: var(--text-primary);
+    overflow-x: hidden;
+  }
+
+  body {
+    margin: 0;
+    min-height: 100vh;
+    background-color: var(--bg-primary);
+    color: var(--text-primary);
+    font-family: var(--font-kn-body);
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    overflow-x: hidden;
+  }
+}
+
+/* Subtle handmade ivory paper grain overlay */
+.ivory-paper-surface {
+  background-color: var(--bg-primary);
+  background-image:
+    radial-gradient(rgba(181, 138, 69, 0.06) 1px, transparent 0),
+    radial-gradient(rgba(140, 38, 55, 0.04) 1px, transparent 0),
+    linear-gradient(180deg, rgba(255, 248, 240, 0.65) 0%, rgba(248, 240, 229, 0.9) 55%, rgba(243, 232, 217, 0.85) 100%);
+  background-size: 28px 28px, 42px 42px, 100% 100%;
+  background-position: 0 0, 14px 14px, 0 0;
+}
+
+.cream-card-surface {
+  background-color: var(--bg-secondary);
+  background-image:
+    radial-gradient(circle at top center, rgba(255, 255, 255, 0.8), transparent 70%),
+    radial-gradient(rgba(181, 138, 69, 0.045) 1px, transparent 0);
+  background-size: 100% 100%, 24px 24px;
+}
+
+.font-kn-heading {
+  font-family: var(--font-kn-heading);
+}
+
+.font-kn-body {
+  font-family: var(--font-kn-body);
+}
+
+.font-en-heading {
+  font-family: var(--font-en-heading);
+}
+
+.font-en-body {
+  font-family: var(--font-en-body);
+}
+
+/* Classic printed invitation card double border */
+.invitation-double-border {
+  border: 2px solid var(--accent-primary);
+  box-shadow:
+    inset 0 0 0 4px var(--bg-secondary),
+    inset 0 0 0 5.5px rgba(181, 138, 69, 0.65),
+    0 18px 42px -18px rgba(101, 28, 43, 0.24);
+}
+
+/* Custom subtle scrollbars */
+::-webkit-scrollbar {
+  width: 8px;
+}
+
+::-webkit-scrollbar-track {
+  background: var(--bg-primary);
+}
+
+::-webkit-scrollbar-thumb {
+  background: rgba(182, 76, 85, 0.45);
+  border-radius: 9999px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: var(--accent-deep);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+}
